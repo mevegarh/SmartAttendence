@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartAttend | School Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <div class="logo">SA</div>
+      <h1>SmartAttend</h1>
+      <p class="muted">Smart QR Attendance Management</p>
+
+      <form id="loginForm">
+        <label>Email address</label>
+        <input id="loginEmail" type="email"
+          placeholder="admin@smartattend.demo" required>
+
+        <label>Password</label>
+        <input id="loginPassword" type="password"
+          placeholder="Enter password" required>
+
+        <button class="primary-btn full" type="submit">
+          Sign In →
+        </button>
+      </form>
+
+      <p id="loginError" class="error"></p>
+      <div class="demo-info">
+        Demo email: admin@smartattend.demo<br>
+        Demo password: Smart123!
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app" class="app hidden">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo small">SA</div>
+        <div>
+          <h2>SmartAttend</h2>
+          <small>Management System</small>
+        </div>
+      </div>
+
+      <div class="nav-label">MAIN MENU</div>
+
+      <button class="nav-link active" data-page="dashboard">
+        <span>▦</span> Dashboard
+      </button>
+      <button class="nav-link" data-page="students">
+        <span>♙</span> Students
+      </button>
+      <button class="nav-link" data-page="attendance">
+        <span>▣</span> Attendance
+      </button>
+      <button class="nav-link" data-page="scanner">
+        <span>▧</span> QR Scanner
+      </button>
+      <button class="nav-link" data-page="idcards">
+        <span>▤</span> ID Cards
+      </button>
+      <button class="nav-link" data-page="reports">
+        <span>▥</span> Reports
+      </button>
+      <button class="nav-link" data-page="messages">
+        <span>✉</span> Parent Messages <em id="msgBadge" class="nav-badge hidden">0</em>
+      </button>
+      <a class="nav-link nav-anchor" href="parent.html" target="_blank" rel="noopener">
+        <span>☎</span> Parent App ↗
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="admin-profile">
+          <div class="avatar">A</div>
+          <div>
+            <strong>School Admin</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">↪ Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p>Welcome to SmartAttend</p>
+        </div>
+        <div class="top-actions">
+          <span class="today-date" id="todayDate"></span>
+          <div class="avatar">A</div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboardPage" class="page">
+        <div class="welcome-banner">
+          <div>
+            <span class="eyebrow">SCHOOL OVERVIEW</span>
+            <h1>Attendance Dashboard</h1>
+            <p>Manage students and track attendance easily.</p>
+          </div>
+          <div class="banner-icon">▦</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">♙</div>
+            <p>Total Students</p>
+            <h2 id="totalStudents">0</h2>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>Present Today</p>
+            <h2 id="presentCount">0</h2>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">✕</div>
+            <p>Not Marked Today</p>
+            <h2 id="absentCount">0</h2>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">%</div>
+            <p>Attendance Rate</p>
+            <h2 id="attendanceRate">0%</h2>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Recent Attendance</h3>
+                <p>Today's attendance records</p>
+              </div>
+              <button class="text-btn" data-go="attendance">
+                View all →
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentAttendance"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel quick-panel">
+            <h3>Quick Actions</h3>
+            <button class="quick-action" data-go="students">
+              <span>♙</span>
+              <div><strong>Add Student</strong><small>Register a student</small></div>
+            </button>
+            <button class="quick-action" data-go="scanner">
+              <span>▧</span>
+              <div><strong>Scan QR Code</strong><small>Mark attendance</small></div>
+            </button>
+            <button class="quick-action" data-go="idcards">
+              <span>▤</span>
+              <div><strong>Generate ID Card</strong><small>Create student cards</small></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="studentsPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>Student Management</h2>
+            <p>Register and manage student information.</p>
+          </div>
+          <button class="primary-btn" id="showStudentForm">
+            + Add Student
+          </button>
+        </div>
+
+        <div id="studentFormPanel" class="panel hidden">
+          <h3>Add New Student</h3>
+          <form id="studentForm" class="form-grid">
+            <div>
+              <label>Full Name</label>
+              <input id="studentName" required placeholder="Student name">
+            </div>
+            <div>
+              <label>Roll Number</label>
+              <input id="studentRoll" required placeholder="Roll number">
+            </div>
+            <div>
+              <label>Class</label>
+              <input id="studentClass" required placeholder="Example: 9">
+            </div>
+            <div>
+              <label>Section</label>
+              <input id="studentSection" required placeholder="Example: A">
+            </div>
+            <div>
+              <label>Date of Birth</label>
+              <input id="studentDOB" type="date">
+            </div>
+            <div>
+              <label>Student Photo (JPG, PNG or WEBP, max 1 MB)</label>
+              <input id="studentPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <div>
+              <label>Parent Name</label>
+              <input id="parentName" placeholder="Parent name">
+            </div>
+            <div>
+              <label>Parent Phone</label>
+              <input id="parentPhone" type="tel"
+                placeholder="Test contact number">
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="primary-btn">Save Student</button>
+              <button type="button" id="cancelStudent"
+                class="secondary-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>All Students</h3>
+              <p id="studentTotalLabel">0 students registered</p>
+            </div>
+            <input id="studentSearch" class="search-input"
+              placeholder="Search students...">
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Name</th>
+                  <th>Class</th>
+                  <th>Roll No.</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ATTENDANCE -->
+      <section id="attendancePage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>Attendance Management</h2>
+            <p>Manage daily student attendance.</p>
+          </div>
+          <button class="primary-btn" data-go="scanner">
+            Open QR Scanner
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Today's Attendance</h3>
+            <input id="attendanceSearch" class="search-input"
+              placeholder="Search student...">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Student Name</th>
+                  <th>Class</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- QR SCANNER -->
+      <section id="scannerPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>QR Attendance Scanner</h2>
+            <p>Scan a student's ID card to record attendance.</p>
+          </div>
+        </div>
+
+        <div class="scanner-layout">
+          <div class="panel scanner-panel">
+            <h3>Scan Student QR Code</h3>
+            <p class="muted">Allow camera permission to start scanning.</p>
+            <div id="reader"></div>
+            <button id="startScanner" class="primary-btn full">
+              Start Camera
+            </button>
+            <button id="stopScanner" class="secondary-btn full">
+              Stop Camera
+            </button>
+            <p id="scanMessage" class="muted"></p>
+          </div>
+
+          <div class="panel">
+            <h3>Manual Attendance</h3>
+            <p class="muted">Use this if a QR card is unavailable.</p>
+            <label>Select Student</label>
+            <select id="manualStudent">
+              <option value="">Select student</option>
+            </select>
+            <button id="manualMark" class="primary-btn full">
+              Mark Present
+            </button>
+            <div id="scanResult" class="scan-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ID CARDS -->
+      <section id="idcardsPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>Student ID Cards</h2>
+            <p>Generate school-style QR student identity cards.</p>
+          </div>
+        </div>
+
+        <div class="panel id-card-controls">
+          <label for="idStudent">Select Student</label>
+          <select id="idStudent">
+            <option value="">Choose a student</option>
+          </select>
+          <button id="generateCard" class="primary-btn">
+            Generate ID Card
+          </button>
+        </div>
+
+        <div id="idCardArea"></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="reportsPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>Attendance Reports</h2>
+            <p>Review attendance and export records.</p>
+          </div>
+          <button id="exportCSV" class="primary-btn">
+            ↓ Export CSV
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p>Total Students</p>
+            <h2 id="reportStudents">0</h2>
+          </div>
+          <div class="stat-card">
+            <p>Present Today</p>
+            <h2 id="reportPresent">0</h2>
+          </div>
+          <div class="stat-card">
+            <p>Not Marked Today</p>
+            <h2 id="reportAbsent">0</h2>
+          </div>
+          <div class="stat-card">
+            <p>Attendance Rate</p>
+            <h2 id="reportRate">0%</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Attendance Summary</h3>
+          <p class="muted">Today's records by student.</p>
+          <div id="reportSummary"></div>
+        </div>
+      </section>
+
+      <!-- PARENT MESSAGES -->
+      <section id="messagesPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h2>Parent Messages</h2>
+            <p>Send notices to parents and read their replies.</p>
+          </div>
+          <a class="primary-btn link-btn" href="parent.html" target="_blank" rel="noopener">Open Parent App</a>
+        </div>
+
+        <div class="scanner-layout">
+          <div class="panel">
+            <h3>New Message</h3>
+            <label for="msgTarget">Send to</label>
+            <select id="msgTarget"></select>
+            <label for="msgText">Message</label>
+            <textarea id="msgText" rows="5" maxlength="500"
+              placeholder="Example: School will remain closed tomorrow."></textarea>
+            <button id="sendMessageBtn" class="primary-btn full">Send Message</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Message History</h3>
+                <p>Latest 60 messages</p>
+              </div>
+              <button id="markReadBtn" class="text-btn">Mark replies read</button>
+            </div>
+            <div id="messageList" class="message-list"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="script.js"></script>
+</body>
+</html>
